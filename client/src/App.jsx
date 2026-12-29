@@ -7,6 +7,12 @@ import "./App.css";
 function App() {
   const [todos, setTodos] = useState([]);
   const [error, setError] = useState("");
+  const [filter, setFilter] = useState("All");
+
+  const itemsLeft = todos.filter((t) => !t.completed).length;
+  const visibleTodos = todos.filter(
+    (t) => filter === "All" || t.completed === (filter === "Completed")
+  );
 
   useEffect(() => {
     loadTodos();
@@ -53,7 +59,33 @@ function App() {
       <h1>PERN Todo List</h1>
       <TodoForm onAdd={handleAdd} />
       {error && <p className="error">{error}</p>}
-      <TodoList todos={todos} onToggle={handleToggle} onDelete={handleDelete} />
+      <div className="filters">
+        <span>
+          {itemsLeft} {itemsLeft === 1 ? "item" : "items"} left
+        </span>
+        <div>
+          {["All", "Active", "Completed"].map((name) => (
+            <button
+              key={name}
+              className={filter === name ? "selected" : ""}
+              aria-pressed={filter === name}
+              onClick={() => setFilter(name)}
+            >
+              {name}
+            </button>
+          ))}
+        </div>
+      </div>
+      <TodoList
+        todos={visibleTodos}
+        emptyMessage={
+          todos.length === 0
+            ? "No todos yet. Add one above!"
+            : `No ${filter.toLowerCase()} todos.`
+        }
+        onToggle={handleToggle}
+        onDelete={handleDelete}
+      />
     </div>
   );
 }
