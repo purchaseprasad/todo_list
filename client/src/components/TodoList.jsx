@@ -1,8 +1,8 @@
 import TodoItem from "./TodoItem";
 
-export default function TodoList({ todos, emptyMessage, onToggle, onDelete }) {
+export default function TodoList({ todos, onToggle, onDelete }) {
   if (todos.length === 0) {
-    return <p className="empty-state">{emptyMessage}</p>;
+    return <p className="empty-state">No todos yet. Add one above!</p>;
   }
 
   return (
